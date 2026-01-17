@@ -1,0 +1,101 @@
+🔥 1-Minute Interview Explanation (Verbatim-Ready)
+
+“In Java, threads can be created by either extending the Thread class or implementing Runnable. I prefer Runnable because it separates the task from the thread and allows better reuse and flexibility, especially when using executors.
+
+A thread goes through a lifecycle starting from NEW, then moves to RUNNABLE when start() is called. The JVM scheduler then decides when the thread actually runs. While executing, it may enter WAITING or TIMED_WAITING states due to operations like wait() or sleep(), and finally reaches TERMINATED after completion.
+
+Calling start() creates a new thread and executes run() asynchronously, whereas calling run() directly does not create a new thread and executes on the current thread like a normal method call. Thread scheduling is handled by the JVM and operating system and is not deterministic.”
+
+⏱️ ~55–60 seconds
+💯 Hits Runnable vs Thread, start vs run, lifecycle, JVM scheduling
+
+🧪 Follow-Up Trick Questions (with Sharp Answers)
+
+These are real interview traps.
+
+1️⃣ What happens if you call start() twice on the same thread?
+
+❌ Throws IllegalThreadStateException
+
+Why?
+A thread can only transition from NEW → RUNNABLE once.
+
+2️⃣ Can we call run() multiple times?
+
+✅ Yes
+
+Because run() is just a normal method call.
+
+3️⃣ Is RUNNABLE the same as “running”?
+
+❌ No
+
+RUNNABLE means:
+
+Ready to run or
+
+Currently running
+
+Actual CPU execution depends on the OS scheduler.
+
+4️⃣ Why prefer Runnable over extending Thread?
+
+✔ Separation of concern
+✔ Can extend another class
+✔ Works naturally with ExecutorService
+✔ Better testability
+
+5️⃣ What thread executes run() if called directly?
+
+👉 The calling thread
+
+t.run();   // main thread
+t.start(); // new thread
+
+6️⃣ Does JVM guarantee thread execution order?
+
+❌ No
+
+Thread scheduling is:
+
+JVM + OS dependent
+
+Non-deterministic
+
+7️⃣ What state does sleep() put a thread into?
+
+👉 TIMED_WAITING
+
+Thread.sleep(1000);
+
+8️⃣ What’s the difference between WAITING and TIMED_WAITING?
+State	Example
+WAITING	wait(), join()
+TIMED_WAITING	sleep(ms), wait(ms)
+9️⃣ Can two threads share the same Runnable?
+
+✅ Yes
+
+⚠️ But must handle shared mutable state properly (synchronization/locks).
+
+🔟 Is Thread.currentThread().getState() reliable?
+
+⚠️ Best-effort only
+
+Thread state can change immediately after you read it.
+
+1️⃣1️⃣ Can a thread move back to NEW?
+
+❌ Never
+
+Once started, it can never be restarted.
+
+1️⃣2️⃣ What happens if run() throws an exception?
+
+👉 Thread terminates immediately
+
+Unless handled via:
+
+try-catch
+
+UncaughtExceptionHandler
